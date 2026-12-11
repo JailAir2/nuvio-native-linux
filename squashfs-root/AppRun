@@ -1,0 +1,7 @@
+#!/bin/sh
+# AppRun do Nuvio Native Legacy (AppImage).
+HERE="$(dirname "$(readlink -f "$0")")"
+export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# Gamescope e Wayland: o SDL2 escolhe o driver; nao forcar nada aqui.
+ARTE="$HERE/usr/share/nuvio/art"
+exec "$HERE/usr/bin/nuvio-native-legacy" "$ARTE" "$@"
