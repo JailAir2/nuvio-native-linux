@@ -1,0 +1,7 @@
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/nuvio-native-legacy.dir
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/edit_cache.dir
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/rebuild_cache.dir
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/list_install_components.dir
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/install.dir
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/install/local.dir
+/workspace/chats/440b1328531993a042d2ffae/win/build/cm/CMakeFiles/install/strip.dir

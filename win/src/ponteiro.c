@@ -13,7 +13,21 @@
 // drawn area and which direction act, then delivers the delta through the screen's
 // existing scroll callback (the one it still registers for its page) so limits,
 // inertia and gesture semantics stay identical.  The wheel never turns into a key.
+#include "ponteiro.h"
+#include "layout.h"
+#include <stdio.h>
+
 #ifdef NV_LINUX_DESKTOP
+
+static const PonteiroAlvo *lista[2];
+static int nLista[2];
+static int pronto = 0;
+static float px = 0, py = 0;
+
+#define listaAtual()     lista[pronto]
+#define nListaAtual()    nLista[pronto]
+
+extern PonteiroRolagemFn listaRolagem[2];
 
 typedef struct {
   const PonteiroAlvo *alvo;   // the drawn scrollable area, or NULL for the page
@@ -35,8 +49,8 @@ static WheelArea pageArea(void) {
 // registered this frame.  Only a target that actually contains the pointer is
 // included.  Last-registered (deepest) first.
 static int wheelAreasUnderPointer(WheelArea *out, int maxOut) {
-  const PonteiroAlvo *v = lista[pronto];
-  int n = nLista[pronto];
+  const PonteiroAlvo *v = listaAtual();
+  int n = nListaAtual();
   int m = 0;
   for (int i = n - 1; i >= 0 && m < maxOut; i--) {
     const PonteiroAlvo *al = &v[i];
@@ -99,7 +113,7 @@ static int wheelRouterRoute(const PonteiroRolagem *e) {
   ev.velocidade = e->velocidade;
 
   extern PonteiroRolagemFn listaRolagem[];
-  PonteiroRolagemFn owner = listaRolagem[pronto];
+  PonteiroRolagemFn owner = listaRolagem[pronto]; // extern, set by app
   if (!owner) {
     if (nv_log_ativo())
       printf("[rodinha htpc] x=%d y=%d areas=%d escolhido=%d -> sem proprietario\n",

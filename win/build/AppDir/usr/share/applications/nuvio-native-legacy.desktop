@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nuvio Native Legacy
+GenericName=Media browser
+Comment=Native Nuvio client for Linux (Steam Deck / SteamOS)
+Exec=nuvio-native-legacy
+Icon=nuvio-native-legacy
+Terminal=false
+Categories=AudioVideo;Video;Player;Network;
+StartupWMClass=Nuvio
